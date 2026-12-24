@@ -1,4 +1,4 @@
-# AI가 작성한 코드를 실제 환경에서 검증하고 고친 기록
+# AI가 작성한 코드를 실제 API 호출과 실행으로 검증하고 고친 기록
 
 [Django 쇼핑몰 API](https://github.com/gotoUSA/selfhealing)와 Python 외부 API 장애 대응 라이브러리 [Baldur](https://github.com/baldurhq/baldur)를 Claude로 혼자 개발했습니다. 코드 대부분은 AI 에이전트로 작성했고, 저는 측정 대상, 결과 채택 여부, 출시와 롤백을 결정했습니다.
 

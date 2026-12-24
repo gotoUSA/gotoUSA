@@ -24,4 +24,4 @@ Python 백엔드 신입 개발자입니다. Django/DRF와 Celery로 결제, 인�
 
 ## 글
 
-- [AI가 작성한 코드를 실제 환경에서 검증하고 고친 기록](https://github.com/gotoUSA/gotoUSA/blob/main/docs/ai-code-verification.ko.md): AI로 작성한 코드에서 찾은 결함(결제사에 없는 서명을 검증하던 웹훅, mock 서버에서만 통과한 기능 등)과 그 뒤 바꾼 개발 방식
+- [AI가 작성한 코드를 실제 API 호출과 실행으로 검증하고 고친 기록](https://github.com/gotoUSA/gotoUSA/blob/main/docs/ai-code-verification.ko.md): AI로 작성한 코드에서 찾은 결함(결제사에 없는 서명을 검증하던 웹훅, mock 서버에서만 통과한 기능 등)과 그 뒤 바꾼 개발 방식
