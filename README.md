@@ -1,12 +1,15 @@
 Python 백엔드 신입 개발자입니다. Django/DRF와 Celery로 결제, 인증, 비동기 처리가 있는 쇼핑몰 REST API를 만들었고, 외부 API 장애에 대응하는 Python 라이브러리를 설계해 PyPI에 출시했습니다. 쇼핑몰은 Kubernetes에 배포해 장애 시험을 했고, 라이브러리 공개 문서로 RAG를 만들어 답변 검증과 검색 평가를 했고, 공개 데이터로 품질 검사와 분석도 해 봤습니다. 오픈소스 rq, InvenTree, django-payments에 버그 수정 PR 4건이 머지됐습니다.
 
-아래 프로젝트는 모두 Claude로 개발했습니다. AI로 작성한 코드와 결과는 테스트 통과만으로 판단하지 않고, 공식 문서, 실제 API 호출, 다시 계산한 숫자와 대조합니다. 쇼핑몰, Kubernetes, RAG, Olist 저장소에는 제가 직접 정한 것과 AI에 맡긴 것을 나눠 적었습니다.
+아래 프로젝트는 무엇을 만들지와 설계 판단, 검증 방법을 직접 정하고, 코드 작성은 모두 Claude로 했습니다. AI로 작성한 코드와 결과는 테스트 통과만으로 판단하지 않고, 공식 문서, 실제 API 호출, 다시 계산한 숫자와 대조합니다. 쇼핑몰, Kubernetes, RAG, Olist 저장소에는 제가 직접 정한 것과 AI에 맡긴 것을 나눠 적었습니다.
 
 ## 프로젝트
 
 - [Django 쇼핑몰 REST API](https://github.com/gotoUSA/selfhealing): 동시 주문과 중복 결제 방지, 상품 목록 쿼리 수정으로 요청 1.3초 → 36ms, 로컬 부하 테스트(동시 요청 10개, 10분) p95 6.1초 → 170ms, p99 6.9초 → 280ms
-- [Baldur](https://github.com/baldurhq/baldur): Python 외부 API 장애 대응 라이브러리
+  - 직접 정한 것: 환불하는 포인트는 원래 만료일로 되돌립니다. 주문했다가 취소하기만 해도 곧 만료될 포인트가 만료일 없는 포인트로 바뀌던 문제를 막기 위해서입니다.
+- [Baldur](https://github.com/baldurhq/baldur): Python 외부 API 장애 대응 라이브러리(2026년 12월부터 유지보수만 함)
+  - 직접 정한 것: 429 backoff를 빠르게 하려던 수정을 출시하지 않고 되돌렸습니다. 실제 Gemini API에서 작업 144개 중 22개가 유실됐고, 속도보다 유실 0을 우선했습니다.
 - [쇼핑몰 상담 에이전트](https://github.com/gotoUSA/shopping-agent): LangGraph 에이전트가 고객 권한으로 쇼핑몰 API를 호출, 반품은 고객이 확인한 뒤에만 신청
+  - 직접 정한 것: 배송 전이거나 이미 반품 중인 주문이면 확인 화면을 띄우지 않고 이유만 설명합니다. 쇼핑몰 화면에서도 반품 버튼은 반품할 수 있을 때만 켜지기 때문입니다.
 - [Baldur 문서 RAG](https://github.com/gotoUSA/baldur-docs-rag): Baldur 공개 문서 질의응답, 모델의 인용 번호와 Tool Calling 인자를 코드로 검증하고 질문 세트 3개로 검색 품질 측정
 - [쇼핑몰 Kubernetes 배포](https://github.com/gotoUSA/shopping-k8s): 로컬 클러스터 배포, 무중단 교체(교체 중 연결 실패 7건 → 0건), 자동 확장(HPA), Helm 전환과 장애 시험 기록
 - [쇼핑몰 주문 처리 Kotlin 이식](https://github.com/gotoUSA/shopping-kotlin): Django 주문 처리(동기, 비동기)를 Kotlin과 Spring Boot로 옮긴 학습 프로젝트, Django가 만든 PostgreSQL 스키마에서 같은 동시 주문 시나리오를 테스트로 대조
